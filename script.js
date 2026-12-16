@@ -486,6 +486,32 @@
 
       n.body.addEventListener('pointerup', release);
       n.body.addEventListener('pointercancel', release);
+
+      const tagEl = n.anchor.querySelector('.charm-tag');
+      if (tagEl) {
+        tagEl.addEventListener('pointerdown', (e) => e.stopPropagation());
+        const notifyLink = tagEl.querySelector('.tag-notify');
+        if (notifyLink) {
+          notifyLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const interest = notifyLink.dataset.interest || '';
+            selectedInterest = interest;
+            const status = document.getElementById('waitlist-status');
+            const email = document.getElementById('waitlist-email');
+            const footer = document.getElementById('lansare');
+            if (status && interest) {
+              status.textContent = `Te anunțăm când apare „${interest}”.`;
+            }
+            if (footer) {
+              footer.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }
+            if (email) {
+              window.setTimeout(() => email.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 450);
+            }
+          });
+        }
+      }
     });
 
     // Smooth Catmull-Rom -> Cubic Bezier spline passing directly through nails & all 4 pins!
@@ -619,54 +645,9 @@
   }
 
   /* =========================================================
-     5. Subtle Trailing Stitched Cursor Ring (Desktop Fine Pointer)
+     5. Minimal Waitlist (with optional brooch interest)
      ========================================================= */
-  const cursorRing = document.getElementById('stitch-cursor-ring');
-  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-
-  if (cursorRing && isFinePointer && !prefersReducedMotion) {
-    let cx = -100;
-    let cy = -100;
-    let tx = -100;
-    let ty = -100;
-    let ringAngle = 0;
-    let visible = false;
-
-    window.addEventListener('pointermove', (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      if (!visible) {
-        cx = tx;
-        cy = ty;
-        visible = true;
-        cursorRing.classList.add('is-visible');
-      }
-      const overGrab = Boolean(e.target && e.target.closest('.charm-body, .hero-carousel'));
-      const overInteractive = Boolean(e.target && e.target.closest('a, button, .hero-slide, .flip-bar, .flip-brooch-wrap'));
-      cursorRing.classList.toggle('is-grab', overGrab);
-      cursorRing.classList.toggle('is-hover', !overGrab && overInteractive);
-    }, { passive: true });
-
-    document.addEventListener('pointerleave', () => {
-      visible = false;
-      cursorRing.classList.remove('is-visible');
-    });
-
-    function cursorLoop() {
-      if (visible) {
-        cx += (tx - cx) * 0.22;
-        cy += (ty - cy) * 0.22;
-        ringAngle = (ringAngle + 0.45) % 360;
-        cursorRing.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) rotate(${ringAngle.toFixed(1)}deg)`;
-      }
-      window.requestAnimationFrame(cursorLoop);
-    }
-    window.requestAnimationFrame(cursorLoop);
-  }
-
-  /* =========================================================
-     6. Minimal Waitlist
-     ========================================================= */
+  let selectedInterest = '';
   const form = document.getElementById('waitlist-form');
   const emailInput = document.getElementById('waitlist-email');
   const submitBtn = document.getElementById('waitlist-submit');
@@ -693,10 +674,11 @@
       submitBtn.disabled = true;
       if (WAITLIST_ENDPOINT) {
         try {
+          const payload = selectedInterest ? { email, interest: selectedInterest } : { email };
           const res = await fetch(WAITLIST_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ email })
+            body: JSON.stringify(payload)
           });
           if (!res.ok) throw new Error();
         } catch (_) {
@@ -705,8 +687,15 @@
           return;
         }
       }
-      try { window.localStorage.setItem('fleac_waitlist_email', email); } catch (_) {}
-      statusEl.textContent = 'Te-am notat. Îți scriem la lansare.';
+      try {
+        window.localStorage.setItem('fleac_waitlist_email', email);
+        if (selectedInterest) {
+          window.localStorage.setItem('fleac_waitlist_interest', selectedInterest);
+        }
+      } catch (_) {}
+      statusEl.textContent = selectedInterest
+        ? `Te-am notat pentru „${selectedInterest}”. Îți scriem la lansare.`
+        : 'Te-am notat. Îți scriem la lansare.';
       submitBtn.textContent = 'Notat ✓';
     });
   }

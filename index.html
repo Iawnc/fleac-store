@@ -12,7 +12,7 @@
   <meta property="og:description" content="Broșe brodate la mașină. (dar o să-l țină minte)" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://fleac.store" />
-  <meta name="theme-color" content="#BEE6F7" />
+  <meta name="theme-color" content="#F6F2E9" />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -21,16 +21,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DynaPuff:wght@600;700&family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,900&family=Rubik+Bubbles&family=Silkscreen:wght@700&family=Space+Mono:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,900&family=Rubik+Bubbles&family=Silkscreen:wght@700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
   <script src="./script.js" defer></script>
 </head>
 <body>
-  <!-- Subtle trailing stitched cursor ring (desktop fine-pointer only) -->
-  <div class="stitch-cursor-ring" id="stitch-cursor-ring" aria-hidden="true"></div>
-
   <!-- Floating Frosted Glass Navbar + Animated `fleac` Logo (Silkscreen, Fraunces, Rubik Bubbles, Space Mono) -->
   <header class="nav-wrap">
     <div class="nav-glass">
@@ -39,13 +36,13 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigare">
-        <a href="#colectia">Colecția</a>
+        <a href="#colectia">Drop 01</a>
         <a href="#sfoara">Pe sfoară</a>
-        <a href="#lansare">Lansare</a>
+        <a href="#despre">Despre</a>
       </nav>
 
-      <a href="#sfoara" class="nav-cta">
-        <span>Pe sfoară</span>
+      <a href="#lansare" class="nav-cta">
+        <span>Lansare</span>
         <span class="nav-cta-icon" aria-hidden="true">→</span>
       </a>
     </div>
@@ -53,63 +50,29 @@
 
   <main id="top">
     <!-- ===================================================
-         1. CARTOONISH EMBROIDERY-WORLD HERO
-            Clean readable headline ABOVE + 3D interactive carousel BELOW
+         1. CLEAN EDITORIAL LINEN HERO
+            Warm tactile canvas + one subtle stitch thread so
+            the real embroidered brooches bring the color & chaos.
          =================================================== -->
     <section class="hero" id="hero">
-      <svg class="stitch-world" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="sky-hero" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#BEE6F7" />
-            <stop offset="56%" stop-color="#EBF7DB" />
-            <stop offset="100%" stop-color="#D5E384" />
-          </linearGradient>
-          <pattern id="linen-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-            <circle cx="4" cy="4" r="1.2" fill="#18261C" fill-opacity="0.06" />
-          </pattern>
-        </defs>
-        <rect width="1440" height="900" fill="url(#sky-hero)" />
-        <rect width="1440" height="900" fill="url(#linen-dots)" />
-
-        <!-- Stitched cartoon sun -->
-        <g class="world-float" transform="translate(1240 160)">
-          <circle cx="0" cy="0" r="58" fill="#FFE06B" />
-          <circle cx="0" cy="0" r="46" fill="none" stroke="#FFFDF5" stroke-width="3.5" stroke-dasharray="8 8" stroke-linecap="round" />
-          <circle cx="0" cy="0" r="72" fill="none" stroke="#FFE06B" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round" />
-        </g>
-
-        <!-- Stitched cartoon clouds -->
-        <g class="world-cloud-l" transform="translate(88 158) scale(0.88)">
-          <path d="M26 78H164C185 78 200 63 200 45C200 28 187 15 170 14C162 -4 143 -14 122 -12C101 -10 85 4 80 23C55 21 30 37 26 57C24 68 18 78 26 78Z" fill="#FFFDF5" />
-          <path d="M38 66H156C172 66 184 56 184 44C184 32 174 24 160 23C154 9 139 1 122 3C105 4 93 16 89 32C68 30 48 41 44 55C42 61 36 66 38 66Z" fill="none" stroke="#BEE6F7" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" />
-        </g>
-
-        <g class="world-cloud-r" transform="translate(1070 295) scale(0.7)">
-          <path d="M26 78H164C185 78 200 63 200 45C200 28 187 15 170 14C162 -4 143 -14 122 -12C101 -10 85 4 80 23C55 21 30 37 26 57C24 68 18 78 26 78Z" fill="#FFFDF5" />
-          <path d="M38 66H156C172 66 184 56 184 44C184 32 174 24 160 23C154 9 139 1 122 3C105 4 93 16 89 32C68 30 48 41 44 55C42 61 36 66 38 66Z" fill="none" stroke="#F8C9D8" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" />
-        </g>
-
-        <!-- Looping cartoon embroidery thread across middle -->
-        <path d="M-40 535 C 260 445, 470 620, 740 520 C 1020 420, 1210 580, 1500 495" fill="none" stroke="#F28482" stroke-width="4" stroke-dasharray="11 10" stroke-linecap="round" opacity="0.52" />
-        <path d="M-40 615 C 320 685, 580 515, 890 605 C 1150 680, 1300 540, 1500 595" fill="none" stroke="#6B7FF5" stroke-width="3.5" stroke-dasharray="8 11" stroke-linecap="round" opacity="0.38" />
-
-        <circle cx="240" cy="405" r="8" fill="#F28482" />
-        <circle cx="1185" cy="445" r="7" fill="#6B7FF5" />
-        <circle cx="165" cy="645" r="9" fill="#FFE06B" />
-        <circle cx="1290" cy="625" r="8" fill="#F8A8C2" />
-      </svg>
-
-      <!-- Bottom-anchored stitched hills merging seamlessly into Section 2 (#D5E384) on every screen ratio -->
-      <svg class="hero-hills" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 78 Q 240 12 480 68 T 960 64 T 1440 52 L 1440 190 L 0 190 Z" fill="#BFE2AE" />
-        <path d="M0 90 Q 240 24 480 80 T 960 76 T 1440 64" fill="none" stroke="#FFFDF5" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.85" vector-effect="non-scaling-stroke" />
-        <path d="M0 138 Q 360 82 720 132 T 1440 124 L 1440 194 L 0 194 Z" fill="#D5E384" />
-        <path d="M0 150 Q 360 94 720 144 T 1440 136" fill="none" stroke="#161616" stroke-width="2" stroke-dasharray="8 10" stroke-linecap="round" opacity="0.14" vector-effect="non-scaling-stroke" />
+      <svg class="hero-thread" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path
+          d="M-60 560 C 260 470, 480 650, 760 535 C 1050 420, 1240 600, 1510 500"
+          fill="none"
+          stroke="#C6B59C"
+          stroke-width="2.6"
+          stroke-dasharray="7 9"
+          stroke-linecap="round"
+          opacity="0.65"
+        />
+        <circle cx="220" cy="526" r="4.5" fill="#C6B59C" opacity="0.7" />
+        <circle cx="1225" cy="542" r="4.5" fill="#C6B59C" opacity="0.7" />
       </svg>
 
       <div class="hero-content">
-        <!-- 100% Unobstructed, Crisp, Readable Headline ABOVE the brooches -->
+        <!-- 100% Unobstructed, Crisp Editorial Headline ABOVE the brooches -->
         <header class="hero-heading">
+          <p class="hero-kicker">DROP 01 · OBIECTE BRODATE</p>
           <h1 class="hero-title">Doar un fleac.</h1>
           <p class="hero-paren">(dar o să-l țină minte)</p>
         </header>
@@ -310,8 +273,10 @@
             <img src="./assets/cutout-flower.webp" alt="Broșa Floarea" width="820" height="820" draggable="false" />
             <div class="charm-tag" aria-live="polite">
               <strong>Floare la ureche</strong>
-              <span>Ușor de oferit, greu de uitat · 9.400 împunsături</span>
+              <span>Ușor de oferit, greu de uitat.</span>
+              <small class="tag-specs">5.2 cm · 9.400 împunsături</small>
               <div class="tag-dots"><i style="background:#1E4BB8"></i><i style="background:#FFF4DE"></i><i style="background:#EB5E3C"></i><i style="background:#F2C94C"></i></div>
+              <a href="#lansare" class="tag-notify" data-interest="Floare la ureche">Vreau să știu când apare →</a>
             </div>
           </div>
         </div>
@@ -322,8 +287,10 @@
             <img src="./assets/cutout-cloud.webp" alt="Broșa Norul" width="820" height="820" draggable="false" />
             <div class="charm-tag" aria-live="polite">
               <strong>În al 9-lea cer</strong>
-              <span>Un mic nor cu soare la pachet · 8.700 împunsături</span>
+              <span>Un mic nor cu soare la pachet.</span>
+              <small class="tag-specs">5.5 cm · 8.700 împunsături</small>
               <div class="tag-dots"><i style="background:#FBF4E7"></i><i style="background:#F0B629"></i><i style="background:#EA7158"></i><i style="background:#2560B6"></i></div>
+              <a href="#lansare" class="tag-notify" data-interest="În al 9-lea cer">Vreau să știu când apare →</a>
             </div>
           </div>
         </div>
@@ -334,8 +301,10 @@
             <img src="./assets/cutout-spark.webp" alt="Broșa Scânteia" width="820" height="820" draggable="false" />
             <div class="charm-tag" aria-live="polite">
               <strong>Rupt din stele</strong>
-              <span>10.200 de împunsături, zero deranj · 5.0 cm</span>
+              <span>Multă migală, zero deranj.</span>
+              <small class="tag-specs">5.0 cm · 10.200 împunsături</small>
               <div class="tag-dots"><i style="background:#1F4BB5"></i><i style="background:#EC6D50"></i><i style="background:#FFF9EE"></i><i style="background:#E4B12B"></i></div>
+              <a href="#lansare" class="tag-notify" data-interest="Rupt din stele">Vreau să știu când apare →</a>
             </div>
           </div>
         </div>
@@ -346,8 +315,10 @@
             <img src="./assets/cutout-heart.webp" alt="Broșa Inima" width="820" height="820" draggable="false" />
             <div class="charm-tag" aria-live="polite">
               <strong>Din inimă</strong>
-              <span>Bine, și un pic din mașina de brodat · 8.900 împunsături</span>
+              <span>Bine, și un pic din mașina de brodat.</span>
+              <small class="tag-specs">5.2 cm · 8.900 împunsături</small>
               <div class="tag-dots"><i style="background:#C81D25"></i><i style="background:#F178A8"></i><i style="background:#F2C94C"></i><i style="background:#9E1B32"></i></div>
+              <a href="#lansare" class="tag-notify" data-interest="Din inimă">Vreau să știu când apare →</a>
             </div>
           </div>
         </div>
@@ -355,40 +326,39 @@
     </section>
 
     <!-- ===================================================
-         4. CONTINUOUS CARTOONISH EMBROIDERY FOOTER & WAITLIST
+         4. EDITORIAL „DESPRE / UNIVERSUL FLEAC”
+         =================================================== -->
+    <section class="about-section" id="despre" aria-label="Despre Fleac">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="micro-label">DESPRE FLEAC</span>
+          <h2 class="about-title">Lucruri mici, făcute cu prea multă atenție.</h2>
+          <p>
+            Fleac pornește de la obiectele și obsesiile mărunte care dau personalitate lucrurilor de zi cu zi. Nu vrem să-ți spunem cine să fii — ci să-ți oferim mici obiecte purtabile prin care să arăți cine ești deja.
+          </p>
+          <p>
+            Broderia la mașină e mediul nostru, nu limita. Drop 01 începe cu patru broșe, iar universul continuă cu patchuri, ediții scurte și obiecte pe care nu știai că le vrei până nu le-ai descoperit.
+          </p>
+        </div>
+
+        <div class="about-upcoming">
+          <span class="micro-label">ÎN LUCRU · URMĂTOARELE IDEI</span>
+          <ul class="idea-tags">
+            <li>patchuri termocolante</li>
+            <li>cafea (fără „coffee lover”)</li>
+            <li>o sardină</li>
+            <li>schi &amp; alergare</li>
+            <li>ritualuri mici</li>
+            <li>ediții scurte</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         5. DARK STUDIO EDITORIAL FOOTER & WAITLIST
          =================================================== -->
     <footer class="stitch-footer" id="lansare">
-      <svg class="stitch-world" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="sky-footer" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#D5E384" />
-            <stop offset="52%" stop-color="#BFE2AE" />
-            <stop offset="100%" stop-color="#87C99B" />
-          </linearGradient>
-        </defs>
-        <rect width="1440" height="760" fill="url(#sky-footer)" />
-        <rect width="1440" height="760" fill="url(#linen-dots)" />
-
-        <path d="M-40 120 Q 360 190 720 125 T 1480 135" fill="none" stroke="#FFFDF5" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.8" />
-        <path d="M-40 520 C 300 410, 580 610, 920 490 C 1180 400, 1340 520, 1500 460" fill="none" stroke="#F28482" stroke-width="4" stroke-dasharray="11 10" stroke-linecap="round" opacity="0.52" />
-
-        <g transform="translate(105 150) scale(0.72)">
-          <path d="M26 78H164C185 78 200 63 200 45C200 28 187 15 170 14C162 -4 143 -14 122 -12C101 -10 85 4 80 23C55 21 30 37 26 57C24 68 18 78 26 78Z" fill="#FFFDF5" opacity="0.92" />
-          <path d="M38 66H156C172 66 184 56 184 44C184 32 174 24 160 23C154 9 139 1 122 3C105 4 93 16 89 32C68 30 48 41 44 55C42 61 36 66 38 66Z" fill="none" stroke="#87C99B" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" />
-        </g>
-
-        <g transform="translate(1220 190)">
-          <circle cx="0" cy="0" r="48" fill="#FFE06B" />
-          <circle cx="0" cy="0" r="37" fill="none" stroke="#FFFDF5" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" />
-        </g>
-
-        <path d="M0 640 Q 360 570 720 630 T 1440 620 L 1440 760 L 0 760 Z" fill="#6BB683" />
-        <path d="M0 652 Q 360 582 720 642 T 1440 632" fill="none" stroke="#FFFDF5" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round" opacity="0.72" />
-
-        <circle cx="240" cy="560" r="8" fill="#FFE06B" />
-        <circle cx="1190" cy="540" r="9" fill="#F8A8C2" />
-      </svg>
-
       <div class="footer-parade" aria-hidden="true">
         <img src="./assets/cutout-flower.webp" alt="" width="820" height="820" />
         <img src="./assets/cutout-cloud.webp" alt="" width="820" height="820" />
@@ -415,8 +385,9 @@
 
         <nav class="footer-links" aria-label="Footer">
           <a href="#top">Sus ↑</a>
-          <a href="#colectia">Colecția</a>
+          <a href="#colectia">Drop 01</a>
           <a href="#sfoara">Pe sfoară</a>
+          <a href="#despre">Despre</a>
           <a href="https://instagram.com/fleac.store" target="_blank" rel="noopener noreferrer">@fleac.store</a>
         </nav>
       </div>

@@ -16,12 +16,12 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #BEE6F7;
+  background-color: #F6F2E9;
 }
 
 body {
   min-height: 100%;
-  background-color: #D5E384;
+  background-color: #F6F2E9;
   color: var(--ink);
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1rem;
@@ -49,12 +49,12 @@ body {
 }
 
 /* =========================================================
-   Custom Cartoon Stitch Cursor (Desktop Fine Pointer)
+   Refined Stitch Cursor (Desktop Fine Pointer, No Ring)
    ========================================================= */
 @media (pointer: fine) {
   html,
   body {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3 L19.5 14.5 L12.4 15.8 L9.2 22.8 Z' fill='%23FFFDF7' stroke='%23171B18' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='M21.5 5.2 L22.6 8 L25.4 9.1 L22.6 10.2 L21.5 13 L20.4 10.2 L17.6 9.1 L20.4 8 Z' fill='%23F2B705' stroke='%23171B18' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L18.5 13.8 L11.8 15 L8.8 21.5 Z' fill='%23FFFDF7' stroke='%23171B18' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M20.5 5 L21.4 7.3 L23.7 8.2 L21.4 9.1 L20.5 11.4 L19.6 9.1 L17.3 8.2 L19.6 7.3 Z' fill='%23D89A1E'/%3E%3C/svg%3E") 4 3, auto;
   }
 
   a,
@@ -62,60 +62,17 @@ body {
   .hero-slide,
   .flip-bar,
   .flip-brooch-wrap {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3 L19.5 14.5 L12.4 15.8 L9.2 22.8 Z' fill='%23FFE06B' stroke='%23171B18' stroke-width='2.1' stroke-linejoin='round'/%3E%3Ccircle cx='21.5' cy='9' r='3.6' fill='%23F26449' stroke='%23171B18' stroke-width='1.4'/%3E%3C/svg%3E") 4 3, pointer;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L18.5 13.8 L11.8 15 L8.8 21.5 Z' fill='%23F6F2E9' stroke='%23171B18' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='20.5' cy='8.5' r='3.1' fill='%23F26449' stroke='%23171B18' stroke-width='1.3'/%3E%3C/svg%3E") 4 3, pointer;
   }
 
   .hero-carousel,
   .charm-body {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='10' fill='%23FFFDF7' fill-opacity='0.94' stroke='%23171B18' stroke-width='2' stroke-dasharray='4 3'/%3E%3Cpath d='M15 9.5 L16.5 13.5 L20.5 15 L16.5 16.5 L15 20.5 L13.5 16.5 L9.5 15 L13.5 13.5 Z' fill='%23F26449'/%3E%3C/svg%3E") 15 15, grab;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='9' fill='%23FFFDF7' fill-opacity='0.94' stroke='%23171B18' stroke-width='1.9' stroke-dasharray='3.5 2.5'/%3E%3Cpath d='M14 9 L15.3 12.7 L19 14 L15.3 15.3 L14 19 L12.7 15.3 L9 14 L12.7 12.7 Z' fill='%23F26449'/%3E%3C/svg%3E") 14 14, grab;
   }
 
   .hero-carousel:active,
   .charm-anchor.is-dragging .charm-body {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='8.5' fill='%23F26449' stroke='%23171B18' stroke-width='2'/%3E%3Cpath d='M15 10.5 L16.2 13.8 L19.5 15 L16.2 16.2 L15 19.5 L13.8 16.2 L10.5 15 L13.8 13.8 Z' fill='%23FFFDF7'/%3E%3C/svg%3E") 15 15, grabbing;
-  }
-}
-
-.stitch-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 28px;
-  height: 28px;
-  margin-left: -14px;
-  margin-top: -14px;
-  border-radius: 50%;
-  border: 1.6px dashed rgba(23, 27, 24, 0.32);
-  pointer-events: none;
-  z-index: 120;
-  opacity: 0;
-  transition: width 200ms ease, height 200ms ease, margin 200ms ease, border-color 200ms ease, opacity 220ms ease;
-  will-change: transform;
-}
-
-.stitch-cursor-ring.is-visible {
-  opacity: 1;
-}
-
-.stitch-cursor-ring.is-hover {
-  width: 40px;
-  height: 40px;
-  margin-left: -20px;
-  margin-top: -20px;
-  border-color: rgba(242, 100, 73, 0.65);
-}
-
-.stitch-cursor-ring.is-grab {
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  margin-top: -17px;
-  border-color: rgba(23, 27, 24, 0.55);
-}
-
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .stitch-cursor-ring {
-    display: none;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8' fill='%23F26449' stroke='%23171B18' stroke-width='1.9'/%3E%3Cpath d='M14 9.8 L15.1 12.9 L18.2 14 L15.1 15.1 L14 18.2 L12.9 15.1 L9.8 14 L12.9 12.9 Z' fill='%23FFFDF7'/%3E%3C/svg%3E") 14 14, grabbing;
   }
 }
 
@@ -275,7 +232,7 @@ body {
 }
 
 /* =========================================================
-   1. CARTOONISH EMBROIDERY HERO (Headline 100% CLEAR ABOVE!)
+   1. CLEAN EDITORIAL LINEN HERO
    ========================================================= */
 .hero {
   position: relative;
@@ -284,55 +241,21 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 102px 0 36px;
+  padding: 104px 0 42px;
+  background-color: #F6F2E9;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(23, 27, 24, 0.016) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, rgba(23, 27, 24, 0.016) 0 1px, transparent 1px 7px);
+  border-bottom: 1px dashed rgba(23, 27, 24, 0.12);
 }
 
-.stitch-world {
+.hero-thread {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
   z-index: 1;
-}
-
-.hero-hills {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  width: 100%;
-  height: clamp(120px, 19vh, 195px);
-  pointer-events: none;
-  z-index: 2;
-  display: block;
-}
-
-.world-float {
-  animation: slow-bob 5.5s ease-in-out infinite;
-}
-
-.world-cloud-l {
-  animation: cloud-drift-l 9s ease-in-out infinite;
-}
-
-.world-cloud-r {
-  animation: cloud-drift-r 11s ease-in-out infinite;
-}
-
-@keyframes slow-bob {
-  0%, 100% { transform: translate(1240px, 160px); }
-  50% { transform: translate(1240px, 148px); }
-}
-
-@keyframes cloud-drift-l {
-  0%, 100% { transform: translate(88px, 158px) scale(0.88); }
-  50% { transform: translate(108px, 152px) scale(0.88); }
-}
-
-@keyframes cloud-drift-r {
-  0%, 100% { transform: translate(1070px, 295px) scale(0.7); }
-  50% { transform: translate(1050px, 288px) scale(0.7); }
 }
 
 .hero-content {
@@ -344,31 +267,41 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(12px, 2.2vh, 26px);
+  gap: clamp(14px, 2.4vh, 28px);
 }
 
 .hero-heading {
   text-align: center;
-  max-width: 760px;
+  max-width: 780px;
   padding-top: 6px;
 }
 
-.hero-title {
-  font-family: 'DynaPuff', cursive, sans-serif;
+.hero-kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.74rem;
   font-weight: 700;
-  font-size: clamp(2.8rem, 6.2vw, 5.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.14em;
+  color: #646B65;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 6.6vw, 5.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
   color: var(--ink);
 }
 
 .hero-paren {
   display: inline-block;
-  margin-top: 10px;
-  font-family: 'DynaPuff', cursive, sans-serif;
+  margin-top: 12px;
+  font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 600;
   font-size: clamp(1.15rem, 2.2vw, 1.75rem);
-  color: #365742;
+  letter-spacing: -0.02em;
+  color: #59625B;
 }
 
 /* Interactive 3D Carousel positioned cleanly BELOW the headline */
@@ -504,11 +437,11 @@ body {
 }
 
 .idiom-side {
-  font-family: 'DynaPuff', cursive, sans-serif;
-  font-weight: 700;
+  font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
   font-size: clamp(2.4rem, 5.6vw, 5.4rem);
   line-height: 0.98;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--ink);
   will-change: transform;
 }
@@ -662,11 +595,12 @@ body {
   top: 56%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: 'DynaPuff', cursive, sans-serif;
-  font-weight: 700;
+  font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
   font-size: clamp(7rem, 24vw, 22rem);
   line-height: 0.9;
-  color: rgba(23, 27, 24, 0.038);
+  letter-spacing: -0.04em;
+  color: rgba(23, 27, 24, 0.035);
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
@@ -685,10 +619,11 @@ body {
 }
 
 .rope-title {
-  font-family: 'DynaPuff', cursive, sans-serif;
-  font-weight: 700;
+  font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
   font-size: clamp(2.5rem, 5.2vw, 4.5rem);
   line-height: 0.98;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
 
@@ -897,14 +832,17 @@ body {
 .charm-anchor.is-open .charm-tag {
   opacity: 1;
   transform: translateY(0) scale(1);
+  pointer-events: auto;
 }
 
 .charm-tag strong {
   display: block;
-  font-family: 'DynaPuff', cursive, sans-serif;
-  font-size: 1.05rem;
+  font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: 1.04rem;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 .charm-tag span {
@@ -912,6 +850,15 @@ body {
   font-size: 0.78rem;
   color: var(--ink-muted);
   line-height: 1.35;
+}
+
+.tag-specs {
+  display: block;
+  margin-top: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  color: #6A706B;
+  letter-spacing: 0.03em;
 }
 
 .tag-dots {
@@ -927,19 +874,108 @@ body {
   border: 1px solid rgba(0, 0, 0, 0.16);
 }
 
+.tag-notify {
+  display: inline-block;
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(23, 27, 24, 0.14);
+  width: 100%;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: opacity 160ms ease;
+}
+
+.tag-notify:hover {
+  opacity: 0.62;
+}
+
 /* =========================================================
-   4. CONTINUOUS CARTOONISH EMBROIDERY FOOTER & WAITLIST
+   4. EDITORIAL „DESPRE / UNIVERSUL FLEAC”
+   ========================================================= */
+.about-section {
+  background: #FAF8F3;
+  border-top: 1px dashed rgba(23, 27, 24, 0.12);
+  padding: clamp(88px, 11vh, 132px) 0;
+  scroll-margin-top: 72px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.about-title {
+  font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 14px 0 20px;
+}
+
+.about-copy p {
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: #3D433E;
+  max-width: 52ch;
+  margin-bottom: 14px;
+}
+
+.about-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.idea-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  list-style: none;
+  margin-top: 18px;
+}
+
+.idea-tags li {
+  background: #FFFFFF;
+  border: 1px solid rgba(23, 27, 24, 0.14);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(23, 27, 24, 0.04);
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.idea-tags li:nth-child(1) { transform: rotate(-2deg); }
+.idea-tags li:nth-child(2) { transform: rotate(1.5deg); }
+.idea-tags li:nth-child(3) { transform: rotate(-1deg); }
+.idea-tags li:nth-child(4) { transform: rotate(2.2deg); }
+.idea-tags li:nth-child(5) { transform: rotate(-1.8deg); }
+.idea-tags li:nth-child(6) { transform: rotate(1deg); }
+
+.idea-tags li:hover {
+  transform: rotate(0deg) translateY(-2px);
+  border-color: rgba(23, 27, 24, 0.35);
+}
+
+/* =========================================================
+   5. DARK STUDIO EDITORIAL FOOTER & WAITLIST
    ========================================================= */
 .stitch-footer {
   position: relative;
-  min-height: 82svh;
+  min-height: 76svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 88px 0 42px;
+  padding: 88px 0 48px;
   overflow: hidden;
-  background: #87C99B;
+  background: #171B18;
+  color: #F6F2E9;
 }
 
 .footer-parade {
@@ -949,13 +985,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: clamp(14px, 3vw, 36px);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .footer-parade img {
   width: clamp(66px, 8vw, 108px);
   height: auto;
-  filter: drop-shadow(0 12px 16px rgba(20, 44, 26, 0.2));
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.45));
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -981,15 +1017,14 @@ body {
 }
 
 .footer-word {
-  font-family: 'DynaPuff', cursive, sans-serif;
-  font-weight: 700;
+  font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
   font-size: clamp(5.8rem, 22vw, 20rem);
   line-height: 0.9;
-  letter-spacing: -0.02em;
-  color: var(--white);
+  letter-spacing: -0.04em;
+  color: #F6F2E9;
   user-select: none;
   margin-bottom: 28px;
-  text-shadow: 0 18px 46px rgba(22, 54, 30, 0.16);
 }
 
 .footer-form {
@@ -999,11 +1034,11 @@ body {
   gap: 8px;
   padding: 6px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow: 0 12px 32px rgba(20, 50, 26, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
 }
 
 .footer-form input {
@@ -1012,7 +1047,7 @@ body {
   border: none;
   background: transparent;
   padding: 11px 14px;
-  color: var(--ink);
+  color: #F6F2E9;
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 500;
@@ -1020,7 +1055,7 @@ body {
 }
 
 .footer-form input::placeholder {
-  color: rgba(22, 22, 22, 0.55);
+  color: rgba(246, 242, 233, 0.48);
 }
 
 .footer-form button {
@@ -1028,8 +1063,8 @@ body {
   padding: 11px 20px;
   border: none;
   border-radius: 11px;
-  background: var(--ink);
-  color: var(--white);
+  background: #F6F2E9;
+  color: #171B18;
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -1050,27 +1085,29 @@ body {
   min-height: 22px;
   margin-top: 10px;
   font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--ink);
+  font-weight: 600;
+  color: #D5E384;
 }
 
 .footer-links {
   margin-top: 34px;
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 26px;
 }
 
 .footer-links a {
-  color: var(--white);
+  color: rgba(246, 242, 233, 0.78);
   text-decoration: none;
   font-size: 0.92rem;
-  font-weight: 600;
-  transition: opacity 160ms ease;
+  font-weight: 500;
+  transition: color 160ms ease;
 }
 
 .footer-links a:hover {
-  opacity: 0.65;
+  color: #FFFFFF;
 }
 
 /* =========================================================
@@ -1175,6 +1212,10 @@ body {
     margin-right: 86px;
   }
 
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
   .footer-form {
     flex-direction: column;
   }
@@ -1187,11 +1228,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .world-float,
-  .world-cloud-l,
-  .world-cloud-r {
-    animation: none;
   }
 }
